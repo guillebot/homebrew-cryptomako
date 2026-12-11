@@ -1,6 +1,6 @@
 cask "cryptomako" do
-  version "1.2.0"
-  sha256 "8fe9daa4008af0cf63880d974ffe706712597d30df957f708799f7b2d72fa0c4"
+  version "1.2.1"
+  sha256 "c58baf65faf6d6ccf11a12ebe298e78d67a7b2d769675fb2cc445079c7643b2a"
 
   url "https://github.com/guillebot/cryptomako/releases/download/v#{version}/CryptoMako-#{version}.dmg"
   name "CryptoMako"
