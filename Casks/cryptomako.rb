@@ -1,6 +1,6 @@
 cask "cryptomako" do
-  version "1.2.3"
-  sha256 "738f7c8f41a35cf75c4fa49444a8620809dfdae2c1d498cc6527fb1107d58f0b"
+  version "1.2.4"
+  sha256 "b19facbf0f7571407cca5dc0c00ca2dc27b15d055c9bb13899b6717b83599c95"
 
   url "https://github.com/guillebot/cryptomako/releases/download/v#{version}/CryptoMako-#{version}.dmg"
   name "CryptoMako"
@@ -15,6 +15,8 @@ cask "cryptomako" do
     strategy :github_latest
   end
 
+  # Optional "Sync volume" uses macFUSE; the app itself launches without it (weak-linked).
+  depends_on cask: "macfuse"
   depends_on macos: :sonoma
 
   app "CryptoMako.app"
@@ -33,4 +35,11 @@ cask "cryptomako" do
     "~/Library/HTTPStorages/net.gschimmel.cryptomako",
     "~/Library/Preferences/net.gschimmel.cryptomako.plist",
   ]
+
+  caveats <<~EOS
+    CryptoMako installs macFUSE (cask "macfuse") for its optional Sync volume.
+    macFUSE needs its system extension allowed once in:
+      System Settings > Privacy & Security
+    CryptoMako's Finder vaults (File Provider) work without it.
+  EOS
 end
